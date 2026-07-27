@@ -22,7 +22,15 @@
     "**/*.config.mjs",
     "**/*.test.js",
     "**/*.test.mjs",
-    "**/.eslintrc.js",
     "tests/sass-tests/helpers/sass.js"
+  ],
+  "exclude": [
+    "**/dist",
+    "**/node_modules",
+
+    // ESLint validates its own flat config at runtime; it imports dev tooling
+    // published as ESM-only with `exports` maps that this project's classic
+    // `moduleResolution` cannot follow
+    "./eslint.config.mjs"
   ]
 }

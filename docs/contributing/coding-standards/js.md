@@ -173,13 +173,13 @@ If you need polyfills for features that are not yet included in this project, pl
 
 ## Formatting and linting
 
-GOV.UK Frontend uses [ESLint](https://eslint.org) with [JavaScript Standard Style](https://standardjs.com), an opinionated JavaScript style guide. All JavaScript files follow its conventions, and it runs on GitHub Actions to ensure that new pull requests are in line with them.
+GOV.UK Frontend uses [ESLint](https://eslint.org) configured via a [flat config](https://eslint.org/docs/latest/use/configure/configuration-files) in `eslint.config.mjs`. Its style rules come from [neostandard](https://github.com/neostandard/neostandard), the flat-config successor to [JavaScript Standard Style](https://standardjs.com), an opinionated JavaScript style guide. All JavaScript files follow its conventions, and ESLint runs on GitHub Actions to ensure that new pull requests are in line with them.
 
 For consistent formatting we run [Prettier](https://prettier.io).
 
-The standard docs have a [complete list of rules and some reasoning behind them](https://standardjs.com/rules.html).
+The Standard docs have a [complete list of rules and some reasoning behind them](https://standardjs.com/rules.html).
 
-Read more about [running standard manually, or in your editor, on the 'JavaScript coding style' page of the GDS Way](https://gds-way.cloudapps.digital/manuals/programming-languages/js.html#linting).
+Read more about [running ESLint manually, or in your editor, on the 'JavaScript coding style' page of the GDS Way](https://gds-way.cloudapps.digital/manuals/programming-languages/js.html#linting).
 
 See also [testing and linting](/docs/releasing/testing-and-linting.md).
 
