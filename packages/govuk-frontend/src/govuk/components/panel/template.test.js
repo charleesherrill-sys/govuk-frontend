@@ -57,6 +57,27 @@ describe('Panel', () => {
       expect(panelTitleHeadingLevel).toBe('h2')
     })
 
+    it.each([
+      '1"><img src=x onerror=alert(1)><h1 id="',
+      '<script>alert(1)</script>',
+      '0',
+      '7',
+      '2.5',
+      ' ',
+      true
+    ])('falls back to the default heading level for `%s`', (headingLevel) => {
+      const $ = render('panel', {
+        context: {
+          ...examples['custom heading level'].context,
+          headingLevel
+        }
+      })
+
+      expect($('.govuk-panel__title')[0].name).toBe('h1')
+      expect($('.govuk-panel').html()).not.toContain('onerror')
+      expect($('script')).toHaveLength(0)
+    })
+
     it('allows title HTML to be passed un-escaped', () => {
       const $ = render('panel', examples['title html'])
 

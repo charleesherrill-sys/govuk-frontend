@@ -6,7 +6,7 @@ import express from 'express'
 import { matchedData, query, validationResult } from 'express-validator'
 import shuffleSeed from 'shuffle-seed'
 
-import { formatValidationErrors } from '../../../utils.mjs'
+import { formatValidationErrors, sanitiseFormValues } from '../../../utils.mjs'
 
 const { documents } = JSON.parse(
   readFileSync(
@@ -49,7 +49,7 @@ router.get(
 
       errors,
       errorSummary: Object.values(errors ?? {}),
-      values: matchedData(req, { onlyValidData: false }) // In production this should sanitized.
+      values: sanitiseFormValues(matchedData(req, { onlyValidData: false }))
     })
   }
 )

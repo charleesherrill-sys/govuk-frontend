@@ -1,6 +1,7 @@
 {% from "../../macros/attributes.njk" import govukAttributes -%}
+{% from "../../macros/heading-level.njk" import govukHeadingLevel -%}
 
-{% set headingLevel = params.headingLevel if params.headingLevel else 2 -%}
+{% set headingLevel = govukHeadingLevel(params.headingLevel, 2) -%}
 
 <div class="govuk-feedback govuk-width-container {%- if params.classes %} {{ params.classes }}{% endif %}" {{- govukAttributes(params.attributes) }}>
   <div class="govuk-grid-row">

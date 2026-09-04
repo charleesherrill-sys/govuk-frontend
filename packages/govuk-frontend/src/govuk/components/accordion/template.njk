@@ -1,8 +1,9 @@
 {% from "../../macros/attributes.njk" import govukAttributes %}
 {% from "../../macros/i18n.njk" import govukI18nAttributes %}
+{% from "../../macros/heading-level.njk" import govukHeadingLevel %}
 
 {%- macro _accordionItem(params, item, index) %}
-  {%- set headingLevel = params.headingLevel if params.headingLevel else 2 %}
+  {%- set headingLevel = govukHeadingLevel(params.headingLevel, 2) %}
   <div class="govuk-accordion__section {%- if item.expanded %} govuk-accordion__section--expanded{% endif %}">
     <div class="govuk-accordion__section-header">
       <h{{ headingLevel }} class="govuk-accordion__section-heading">
