@@ -75,6 +75,32 @@ describe('Accordion', () => {
       expect($componentHeading.tagName).toBe('H3')
     })
 
+    it.each([
+      '2"><img src=x onerror=alert(1)><h2 id="',
+      '<script>alert(1)</script>',
+      '0',
+      '7',
+      '2.5',
+      ' ',
+      true
+    ])('falls back to the default heading level for `%s`', (headingLevel) => {
+      document.body.innerHTML = render('accordion', {
+        context: {
+          ...examples['custom heading level'].context,
+          headingLevel
+        }
+      })
+
+      const $component = document.querySelector('.govuk-accordion')
+      const $componentHeading = document.querySelector(
+        '.govuk-accordion__section-heading'
+      )
+
+      expect($componentHeading.tagName).toBe('H2')
+      expect($component.innerHTML).not.toContain('onerror')
+      expect(document.querySelectorAll('script')).toHaveLength(0)
+    })
+
     it('renders with heading button html', () => {
       document.body.innerHTML = render('accordion', examples['heading html'])
       const $componentHeadingButton = document.querySelector(

@@ -48,6 +48,27 @@ describe('Feedback', () => {
       expect(feedbackTitleHeadingLevel).toBe('h3')
     })
 
+    it.each([
+      '2"><img src=x onerror=alert(1)><h2 id="',
+      '<script>alert(1)</script>',
+      '0',
+      '7',
+      '2.5',
+      ' ',
+      true
+    ])('falls back to the default heading level for `%s`', (headingLevel) => {
+      const $ = render('feedback', {
+        context: {
+          ...examples['custom heading level'].context,
+          headingLevel
+        }
+      })
+
+      expect($('.govuk-feedback__title')[0].name).toBe('h2')
+      expect($('.govuk-feedback').html()).not.toContain('onerror')
+      expect($('script')).toHaveLength(0)
+    })
+
     it('escapes html passed to titleText', () => {
       const $ = render('feedback', examples['html in text options'])
       const feedbackTitle = $('.govuk-feedback__title').html().trim()

@@ -1,7 +1,8 @@
 {% from "../../macros/attributes.njk" import govukAttributes -%}
 {% from "../button/macro.njk" import govukButton -%}
+{% from "../../macros/heading-level.njk" import govukHeadingLevel -%}
 
-{% set headingLevel = params.headingLevel if params.headingLevel else 1 -%}
+{% set headingLevel = govukHeadingLevel(params.headingLevel, 1) -%}
 
 {%- set isInterruption = params.classes and ("govuk-panel--interruption" in params.classes) -%}
 

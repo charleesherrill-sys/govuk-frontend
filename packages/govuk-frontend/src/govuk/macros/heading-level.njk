@@ -1,0 +1,22 @@
+{#
+  Renders a validated heading level for use in `<h{{ level }}>` tags
+
+  Heading levels are interpolated into tag names, so only integers 1 to 6 are
+  allowed. Anything else (including strings containing markup) falls back to
+  the default level provided by the component.
+
+  @example
+  Output `2` when given `"<img src=x onerror=alert(1)>"` and a default of `2`
+
+  ```njk
+  govukHeadingLevel("<img src=x onerror=alert(1)>", 2)
+  ```
+
+  @private
+  @param {string | number} [headingLevel] - Heading level option
+  @param {number} defaultLevel - Heading level used when the option is invalid
+#}
+{% macro govukHeadingLevel(headingLevel, defaultLevel) -%}
+  {%- set level = (headingLevel | string | trim) if headingLevel else "" -%}
+  {{- level if level in ["1", "2", "3", "4", "5", "6"] else defaultLevel -}}
+{%- endmacro %}

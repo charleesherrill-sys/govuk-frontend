@@ -24,6 +24,41 @@ export function formatValidationErrors(errors) {
 }
 
 /**
+ * Sanitise submitted form values before they are echoed back into a page.
+ *
+ * Values that failed validation are given back to the user so they can correct
+ * them, which makes them untrusted input. Nunjucks escapes them when rendered
+ * through `text` options, but stripping markup here keeps the examples safe to
+ * copy into a service that renders values through `html` options instead.
+ *
+ * @template {unknown} ValueT
+ * @param {ValueT} values - Submitted form values
+ * @returns {ValueT} Form values without HTML markup
+ */
+export function sanitiseFormValues(values) {
+  if (typeof values === 'string') {
+    return /** @type {ValueT} */ (values.replace(/<[^>]*>?/g, ''))
+  }
+
+  if (Array.isArray(values)) {
+    return /** @type {ValueT} */ (values.map(sanitiseFormValues))
+  }
+
+  if (typeof values === 'object' && values !== null) {
+    return /** @type {ValueT} */ (
+      Object.fromEntries(
+        Object.entries(values).map(([name, value]) => [
+          name,
+          sanitiseFormValues(value)
+        ])
+      )
+    )
+  }
+
+  return values
+}
+
+/**
  * GOV.UK Frontend error format
  *
  * @typedef {object} ErrorFormatted

@@ -1,7 +1,7 @@
 import express from 'express'
 import { matchedData, validationResult } from 'express-validator'
 
-import { formatValidationErrors } from '../../../utils.mjs'
+import { formatValidationErrors, sanitiseFormValues } from '../../../utils.mjs'
 
 const router = express.Router()
 
@@ -18,7 +18,7 @@ router.post('/check-your-answers', (req, res) => {
   res.render(`${viewPath}/index`, {
     errors,
     errorSummary: Object.values(errors),
-    values: matchedData(req, { onlyValidData: false }) // In production this should sanitized.
+    values: sanitiseFormValues(matchedData(req, { onlyValidData: false }))
   })
 })
 

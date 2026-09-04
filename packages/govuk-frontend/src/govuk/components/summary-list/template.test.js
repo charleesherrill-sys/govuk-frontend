@@ -328,6 +328,33 @@ describe('Summary list', () => {
         const $title = $('.govuk-summary-card__title')
         expect($title.get(0).tagName).toBe('h3')
       })
+
+      it.each([
+        '2"><img src=x onerror=alert(1)><h2 id="',
+        '<script>alert(1)</script>',
+        '0',
+        '7',
+        '2.5',
+        ' ',
+        true
+      ])('falls back to the default heading level for `%s`', (headingLevel) => {
+        const { card, ...context } =
+          examples['as a summary card with a custom header level'].context
+
+        const $ = render('summary-list', {
+          context: {
+            ...context,
+            card: {
+              ...card,
+              title: { ...card.title, headingLevel }
+            }
+          }
+        })
+
+        expect($('.govuk-summary-card__title').get(0).tagName).toBe('h2')
+        expect($('.govuk-summary-card').html()).not.toContain('onerror')
+        expect($('script')).toHaveLength(0)
+      })
     })
 
     describe('custom options', () => {
